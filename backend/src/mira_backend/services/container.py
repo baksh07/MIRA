@@ -39,7 +39,13 @@ async def startup() -> None:
         logger.warning("DATABASE_URL not set: using the in-memory driver repository")
         return
     repo = PostgresDriverRepository(url)
-    await repo.open()
+    try:
+        await repo.open()
+    except Exception:
+        # A paused or unreachable database must not take the whole demo down.
+        logger.exception("database unreachable: falling back to the in-memory driver repository")
+        await repo.close()
+        return
     _container = Container(repo)
     vehicles.arrival_listeners[:] = [lambda vid, dest: _container.sessions.record_arrival(vid, dest)]
     logger.info("driver repository: Supabase Postgres")
