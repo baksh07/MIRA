@@ -4,7 +4,7 @@
 > signals, conversation and history into personalised behaviour — built as an end-to-end reference
 > architecture for agentic, memory-driven automotive AI.
 
-**Demo video:** _add link_
+**Demo video:** https://youtu.be/mROJW0d4bFM
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black) ![React Three Fiber](https://img.shields.io/badge/R3F-9-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.12-009688) ![LangGraph](https://img.shields.io/badge/LangGraph-agent-purple)
